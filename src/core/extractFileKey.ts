@@ -7,8 +7,6 @@ export function extractFileKey(link: string): string | null {
     }
 
     // '/design/ZiBH2WTjrmTycnS5s3fG5a/Hndff.tkn'.split('/')
-    // -> ['', 'design', 'ZiBH2WTjrmTycnS5s3fG5a', 'Hndff.tkn']
-    // url.pathname.split('/') returns:
     // index:   0     1          2                        3
     // value: ['', 'design', 'ZiBH2WTjrmTycnS5s3fG5a', 'Hndff.tkn']
     const [, type, key] = url.pathname.split("/");
