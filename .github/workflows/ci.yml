@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # 1. get the code
+      - uses: actions/setup-node@v4 # 2. install Node
+        with:
+          node-version: 22 #    a number, matching the README
+          cache: npm
+      - run: npm ci # 3. install exact dependencies
+      - run: npm run format:check # 4. fail if any file isn't formatted
+      - run: npm run lint # 5. fail if ESLint finds code mistakes
+      - run: npm run build # 6. fail if TypeScript finds type errors or the build breaks
+      - run: npx vitest run # 7. fail if any test fails
