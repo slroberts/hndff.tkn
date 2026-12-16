@@ -1,0 +1,58 @@
+{
+  "lastModified": "2026-12-16T00:00:00Z",
+  "thumbnailUrl": "",
+  "version": "1",
+  "role": "owner",
+  "editorType": "figma",
+  "linkAccess": "view",
+  "components": {},
+  "componentSets": {},
+  "schemaVersion": 0,
+  "name": "Fixture – Blank",
+  "document": {
+    "id": "0:0",
+    "name": "Document",
+    "type": "DOCUMENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [
+      {
+        "id": "0:1",
+        "name": "Page 1",
+        "type": "CANVAS",
+        "scrollBehavior": "SCROLLS",
+        "backgroundColor": {
+          "r": 0.96,
+          "g": 0.96,
+          "b": 0.96,
+          "a": 1
+        },
+        "prototypeStartNodeID": null,
+        "flowStartingPoints": [],
+        "children": [
+          {
+            "id": "1:1",
+            "name": "Empty frame",
+            "type": "FRAME",
+            "blendMode": "PASS_THROUGH",
+            "fills": [],
+            "strokes": [],
+            "clipsContent": true,
+            "absoluteBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 900
+            },
+            "constraints": {
+              "vertical": "TOP",
+              "horizontal": "LEFT"
+            },
+            "effects": [],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {}
+}
