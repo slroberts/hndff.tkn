@@ -7,7 +7,7 @@ export type Rgba = { r: number; g: number; b: number; a: number };
 
 /** Where on the layer the value was used. */
 export type Property =
-  'fill' | 'stroke' | 'gap' | 'padding' | 'radius' | 'text' | 'effect';
+  "fill" | "stroke" | "gap" | "padding" | "radius" | "text" | "effect";
 
 /** Fields every RawValue has, whatever its kind. */
 type RawBase = {
@@ -19,20 +19,20 @@ type RawBase = {
 };
 
 export type RawColor = RawBase & {
-  kind: 'color';
+  kind: "color";
   value: Rgba;
   /** False if the designer hid this fill or stroke. Kept, but defaults to Off. */
   visible: boolean;
 };
 
 export type RawDimension = RawBase & {
-  kind: 'dimension';
+  kind: "dimension";
   /** In px, as Figma gives it. */
   value: number;
 };
 
 export type RawTypography = RawBase & {
-  kind: 'typography';
+  kind: "typography";
   value: {
     fontFamily: string;
     fontWeight: number;
@@ -43,9 +43,9 @@ export type RawTypography = RawBase & {
 };
 
 export type RawShadow = RawBase & {
-  kind: 'shadow';
+  kind: "shadow";
   value: {
-    type: 'DROP_SHADOW' | 'INNER_SHADOW';
+    type: "DROP_SHADOW" | "INNER_SHADOW";
     color: Rgba;
     offset: { x: number; y: number };
     /** Figma calls blur "radius". */
