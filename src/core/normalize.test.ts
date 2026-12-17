@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { rgbaToHex } from "./normalize";
+import { rgbaToHex, colorDistance } from "./normalize";
+import { parse } from "culori";
 
 describe("rgbaToHex", () => {
   it("converts the Primary/500 blue from name-torture", () => {
@@ -23,5 +24,23 @@ describe("rgbaToHex", () => {
   });
   it("drops alpha when it rounds to fully opaque", () => {
     expect(rgbaToHex({ r: 0, g: 0, b: 0, a: 0.9985 })).toBe("#000000");
+  });
+});
+
+// test-only helper: "#1a1a1a" → Rgba
+const rgba = (hex: string) => {
+  const c = parse(hex) as { r: number; g: number; b: number };
+  return { r: c.r, g: c.g, b: c.b, a: 1 };
+};
+
+describe("colorDistance", () => {
+  it("sees #1A1A1A and #1B1B1B as near-duplicates", () => {
+    expect(colorDistance(rgba("#1a1a1a"), rgba("#1b1b1b"))).toBeLessThan(1.0);
+  });
+  it("keeps ramp steps apart", () => {
+    expect(colorDistance(rgba("#f7f7f5"), rgba("#efefec"))).toBeGreaterThan(2);
+  });
+  it("returns 0 for the same color", () => {
+    expect(colorDistance(rgba("#3b5bdb"), rgba("#3b5bdb"))).toBeCloseTo(0);
   });
 });
