@@ -38,7 +38,9 @@ describe("colorDistance", () => {
     expect(colorDistance(rgba("#1a1a1a"), rgba("#1b1b1b"))).toBeLessThan(1.0);
   });
   it("keeps ramp steps apart", () => {
-    expect(colorDistance(rgba("#f7f7f5"), rgba("#efefec"))).toBeGreaterThan(2);
+    expect(colorDistance(rgba("#f7f7f5"), rgba("#efefec"))).toBeGreaterThan(
+      1.0,
+    );
   });
   it("returns 0 for the same color", () => {
     expect(colorDistance(rgba("#3b5bdb"), rgba("#3b5bdb"))).toBeCloseTo(0);

@@ -18,6 +18,7 @@ export function rgbaToHex(color: Rgba): string {
 }
 
 const distance = differenceEuclidean("oklch");
+
 export function colorDistance(a: Rgba, b: Rgba): number {
   return (
     distance(
