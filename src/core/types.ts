@@ -59,3 +59,9 @@ export type RawShadow = RawBase & {
 
 /** One value the parser found. Check `kind` to know which shape you have. */
 export type RawValue = RawColor | RawDimension | RawTypography | RawShadow;
+
+/** The parts of a Figma node the parser reads. More fields get added as we need them. */
+export type FigmaNode = {
+  id: string;
+  children?: FigmaNode[]; // ? = pages and frames have children, a rectangle doesn't
+};
